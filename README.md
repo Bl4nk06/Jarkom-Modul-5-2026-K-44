@@ -1397,7 +1397,7 @@ echo "tes casper port 5000" | nc -w 2 <IP_CASPER> 5000
 | Ping keluar | Magi-Casper $\rightarrow$ Balthasar & Lilith | Berhasil (`0% loss`) | Berhasil |
 | Layanan TCP 5000 | Lilith $\rightarrow$ Magi-Casper:5000 | Pesan diterima Casper | Berhasil |
 
-![Bukti Soal 11 - Firewall dan Pengujian Magi-Casper](assets/soal11-bukti.png)
+![Bukti Soal 11 - Firewall dan Pengujian Magi-Casper](./screenshots/soal%2011.png)
 
 ---
 
@@ -1479,7 +1479,9 @@ echo "tes unit-00 ke casper" | nc -w 3 <IP_CASPER> 5000
 ping -c 3 <IP_CASPER>
 ```
 
-![Bukti Perbaikan Soal 12 - Hardening INPUT DROP, apt-get update, dan nc Unit-00](assets/soal12-bukti.png)
+![Bukti Perbaikan Soal 12 - Hardening INPUT DROP, apt-get update, dan nc Unit-00](./screenshots/soal%2012-nc.png)
+
+![Bukti Perbaikan Soal 12 - Hardening INPUT DROP, apt-get update, dan nc Unit-00](./screenshots/soal%2012-update.png)
 
 ---
 
@@ -1559,7 +1561,14 @@ ping -c 4 8.8.8.8
 | **Magi-Melchior** (Satu switch) | TCP 5000 & 5001 | Ditolak seketika (`exit=1`) | `real 0m0.0xxs` (TCP RST) |
 | **Magi-Balthasar** $\rightarrow$ `8.8.8.8` | ICMP | Berhasil (`0% loss`) | Trafik keluar & balasan aman |
 
-![Bukti Soal 13 - Brankas Balthasar](assets/soal13-bukti.png)
+![Bukti Soal 13 - Brankas Balthasar](./screenshots/soal%2013-balthasar.png)
+
+![Bukti Soal 13 - Brankas Lilith](./screenshots/soal%2013-lillith.png)
+
+![Bukti Soal 13 - Brankas Melchior](./screenshots/soal%2013-melchior.png)
+
+![Bukti Soal 13 - Brankas Unit-01](./screenshots/soal%2013-unit01.png)
+
 
 ---
 
@@ -1643,7 +1652,7 @@ Variabel diubah sementara agar jam UTC saat pengujian berada di dalam rentang `P
 - **Lilith** $\rightarrow$ Pen-Pen (`192.233.3.194`): **BERHASIL** (`0% packet loss`)
 - **Spy** $\rightarrow$ Pen-Pen (`192.233.3.194`): **GAGAL** (`100% packet loss` — selalu ditolak)
 
-![Bukti Soal 14 - Kondisi Jadwal Cocok](assets/soal14-cocok.png)
+![Bukti Soal 14 - Kondisi Jadwal Cocok](./screenshots/soal%2014.png)
 
 ##### b. Kondisi 2 — Jadwal Tidak Cocok dengan Jam Saat Pengujian
 Variabel diubah sementara agar jam UTC saat pengujian berada di luar rentang jadwal Pilot dan Staf:
@@ -1651,7 +1660,7 @@ Variabel diubah sementara agar jam UTC saat pengujian berada di luar rentang jad
 - **Lilith** $\rightarrow$ Pen-Pen (`192.233.3.194`): **GAGAL** (`100% packet loss`)
 - **Spy** $\rightarrow$ Pen-Pen (`192.233.3.194`): **GAGAL** (`100% packet loss`)
 
-![Bukti Soal 14 - Kondisi Jadwal Tidak Cocok](assets/soal14-tidak-cocok.png)
+![Bukti Soal 14 - Kondisi Jadwal Tidak Cocok](./screenshots/soal%2014.png)
 
 ##### c. Pengembalian ke Jadwal Resmi
 Setelah pengujian dua kondisi selesai, seluruh variabel di `/root/pen-pen.sh` dikembalikan ke nilai resmi (`PILOT_START="01:00"`, `PILOT_STOP="09:00"`, `PILOT_DAYS="Mon,Tue,Wed,Thu,Fri"`, `STAF_START="10:00"`, `STAF_STOP="16:00"`) dan dijalankan ulang dengan `bash /root/pen-pen.sh`.
@@ -1737,7 +1746,9 @@ ss -tlnp | grep -E ':80|:8080'
 | Ping keluar cepat (`-i 0.05`) | Tokyo3-Core $\rightarrow$ `8.8.8.8` | `0% packet loss` (tidak ikut dibatasi) | Berhasil |
 | Layanan web (Soal 8) | Port TCP `80` & `8080` | Tetap `LISTEN` dan dapat diakses | Berhasil |
 
-![Bukti Soal 15 - Ping Rapat, Ping Normal, dan Counter DROP di Tokyo3-Core](assets/soal15-bukti.png)
+![Bukti Soal 15 - Ping Rapat, Ping Normal, dan Counter DROP di Lilith](./screenshots/soal%2015-lillith.png)
+
+![Bukti Soal 15 - Ping Rapat, Ping Normal, dan Counter DROP di Tokyo3-Core](./screenshots/soal%2015-Tokyo3.png)
 
 ---
 
@@ -1814,7 +1825,10 @@ iptables -L INPUT -n -v --line-numbers
 | Layanan web resmi | TCP `80` | Berhasil | Membalas `Welcome to Tokyo3-Core` |
 | Layanan web resmi | TCP `8080` | Berhasil | Membalas `syifa imutz` |
 
-![Bukti Soal 16 - Penolakan Instan Dummy-Plug dan Counter LOG SCAN-NERV](assets/soal16-bukti.png)
+![Bukti Soal 16 - Penolakan Instan Dummy-Plug dan Counter LOG SCAN-NERV](./screenshots/soal%2016-dummy.png)
+
+![Bukti Soal 16 - Penolakan Instan Dummy-Plug dan Counter LOG SCAN-NERV](./screenshots/soal%2016-tokyo3.png)
+
 
 ---
 
@@ -1887,7 +1901,7 @@ ping -c 3 192.233.4.82
 | Tabel `conntrack` di **Fuyutsuki** | Terlihat status `ESTABLISHED` port `9000` | Arah masuk `dst=192.233.4.82`, arah balik `src=192.233.3.194` |
 | `ping` dari Casper ke `192.233.4.82` | Berhasil normal (`0% loss`) | Hanya trafik TCP yang dialihkan, ICMP tidak |
 
-![Bukti Soal 17 - Pengalihan Port 9000 ke Pen-Pen dan Tabel Conntrack Fuyutsuki](assets/soal17-bukti.png)
+![Bukti Soal 17 - Pengalihan Port 9000 ke Pen-Pen dan Tabel Conntrack Fuyutsuki](./screenshots/soal%2017.png)
 
 ---
 
@@ -1941,7 +1955,11 @@ iptables -L FORWARD -n -v --line-numbers
 | Ping dari luar Terminal | Lilith $\rightarrow$ Zeruel (`192.233.4.82`) | Gagal (`100% loss`) | Dibuang oleh `-i eth0 -j DROP` |
 | Koneksi dari dalam zona ke luar | Zeruel & Radar-Array $\rightarrow$ `8.8.8.8` / Lilith | Berhasil (`0% loss`) | Balasan diizinkan `ESTABLISHED,RELATED` |
 
-![Bukti Soal 18 - Proteksi Zona Sensitif di Shigeru](assets/soal18-bukti.png)
+![Bukti Soal 18 - Proteksi Zona Sensitif di Shigeru](./screenshots/soal%2018-a.png)
+
+![Bukti Soal 18 - Proteksi Zona Sensitif di Shigeru](./screenshots/soal%2018-b.png)
+
+![Bukti Soal 18 - Proteksi Zona Sensitif di Shigeru](./screenshots/soal%2018-c.png)
 
 ---
 
@@ -2044,7 +2062,7 @@ iptables -S
 | **Zeruel** | Seele (`8.8.8.8`, TCP `53`) | Berhasil (`0% loss`) | Berhasil (`exit=0`) | Tidak terdampak |
 | **Zeruel** | Lilith (`192.233.4.74`, TCP `9000`) | Berhasil (`0% loss`) | Berhasil (`exit=0`) | Tidak terdampak |
 
-![Bukti Soal 19 - Isolasi Total Armisael dan Akses Normal Zeruel](assets/soal19-bukti.png)
+![Bukti Soal 19 - Isolasi Total Armisael dan Akses Normal Zeruel](./screenshots/soal%2019.png)
 
 ---
 
@@ -2113,6 +2131,8 @@ ip route | wc -l
 | **Fuyutsuki** | Router | Identik (tidak dobel) | Identik (tidak dobel) | Identik (tidak dobel) | Pesan `nc` Casper ke `192.233.4.82:9000` tetap dialihkan ke Pen-Pen (bukan Zeruel); ping `8.8.8.8` normal |
 | **Tokyo3-Core** | Host | Identik (tidak dobel) | Identik (tidak dobel) | Identik (tidak dobel) | Ping normal Lilith berhasil & ping rapat terbatasi; `nc` Dummy-Plug port `22` ditolak seketika & port `80` berhasil |
 
-![Bukti Soal 20 - Uji Kebakaran Shigeru](assets/soal20-shigeru.png)
-![Bukti Soal 20 - Uji Kebakaran Fuyutsuki](assets/soal20-fuyutsuki.png)
-![Bukti Soal 20 - Uji Kebakaran Tokyo3-Core](assets/soal20-tokyo3-core.png)
+![Bukti Soal 20 - Uji Kebakaran Shigeru](./screenshots/soal%2020-shigeru.png)
+
+![Bukti Soal 20 - Uji Kebakaran Fuyutsuki](./screenshots/soal%2020-fuyutsuki.png)
+
+![Bukti Soal 20 - Uji Kebakaran Tokyo3-Core](./screenshots/soal%2020-tokyo3.png)
